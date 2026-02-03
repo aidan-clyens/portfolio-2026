@@ -1,23 +1,23 @@
-@if (visible()) {
+@if (project().visible) {
 <div class="projects-item-container">
   <!-- Title -->
-  <h3>{{ label() }}</h3>
+  <h3>{{ project().label }}</h3>
 
   <!-- Category Tag -->
   <div>
-    @for (category of categories(); track category) {
+    @for (category of project().categories; track category) {
       <span class="projects-item-category">{{ category }}</span>
     }
   </div>
 
   <!-- Content -->
   <div class="projects-item-content">
-    <p>{{ content() }}</p>
+    <p>{{ project().content }}</p>
   </div>
 
   <!-- Link -->
   <div class="projects-item-link">
-    <a [href]="'https://github.com/' + label()" target="_blank">View Project</a>
+    <a [href]="'https://github.com/' + project().label" target="_blank">View Project</a>
   </div>
 </div>
 }

@@ -1,17 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { ProjectsTab } from '../projects-tab/projects-tab';
-import { ProjectsItem } from '../projects-item/projects-item';
+import { ProjectsItem, Project } from '../projects-item/projects-item';
 
 export interface ProjectCategory {
   label: string;
   active: boolean;
-};
-
-export interface Project {
-  label: string;
-  categories: string[];
-  content: string;
-  visible: boolean;
 };
 
 @Component({

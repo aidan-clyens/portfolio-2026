@@ -1,7 +1,10 @@
 <!-- Filter Categories -->
 <div class="projects-tabs">
   @for (item of categories; track item) {
-    <app-projects-tab [label]="item.label" [active]="item.active" (onClick)="onTabClick($event)">
+    <app-projects-tab
+      [label]="item.label"
+      [active]="item.active"
+      (onClick)="onTabClick($event)">
     </app-projects-tab>
   }
 </div>
@@ -11,10 +14,7 @@
 <div>
   @for (item of projects; track item) {
     <app-projects-item
-      [label]="item.label"
-      [content]="item.content"
-      [categories]="item.categories"
-      [visible]="item.visible"
-    ></app-projects-item>
+      [project]="item">
+    </app-projects-item>
   }
 </div>

@@ -1,5 +1,12 @@
 import { Component, input, } from '@angular/core';
 
+export interface Project {
+  label: string;
+  categories: string[];
+  content: string;
+  visible: boolean;
+};
+
 @Component({
   selector: 'app-projects-item',
   imports: [],
@@ -7,8 +14,5 @@ import { Component, input, } from '@angular/core';
   styleUrl: './projects-item.css',
 })
 export class ProjectsItem {
-  label = input('');
-  content = input('');
-  categories = input<string[]>([]);
-  visible = input(true);
+  project = input<Project>({ label: '', categories: [], content: '', visible: true });
 }
