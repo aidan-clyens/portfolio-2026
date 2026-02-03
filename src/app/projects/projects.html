@@ -1,6 +1,9 @@
 <!-- Filter Categories -->
-<app-projects-tabs></app-projects-tabs>
-
+<div class="projects-tabs">
+    @for (item of items; track item) {
+    <app-projects-tab [label]="item.label"></app-projects-tab>
+    }
+</div>
 <br />
 
 <!-- Project Items -->
