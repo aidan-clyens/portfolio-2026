@@ -9,10 +9,24 @@
   font-weight: bold;
   cursor: pointer;
   border: 1px solid #ccc;
+  border-radius: 4px;
   padding: 10px 0;
+  margin: 0 5px;
 }
 
 .projects-tab.active {
   background-color: #007bff;
   color: white;
+  animation: projects-tab-highlight 500ms ease-out both;
+}
+
+@keyframes
+projects-tab-highlight {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }

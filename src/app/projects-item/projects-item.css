@@ -2,12 +2,11 @@
   --projects-item-padding: 12px;
 
   border: 1px solid #ccc;
+  border-radius: 8px;
   padding: 16px;
   margin: 15px;
-}
 
-.projects-item-container.visible {
-  display: block;
+  animation: projects-item-fade-in 800ms ease-out both;
 }
 
 .projects-item-category {
@@ -34,3 +33,16 @@
   color: inherit;
   padding: var(--projects-item-padding);
 }
+
+@keyframes projects-item-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
