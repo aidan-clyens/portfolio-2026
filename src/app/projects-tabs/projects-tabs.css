@@ -8,4 +8,6 @@
   text-align: center;
   font-weight: bold;
   cursor: pointer;
+  border: 1px solid #ccc;
+  padding: 10px 0;
 }

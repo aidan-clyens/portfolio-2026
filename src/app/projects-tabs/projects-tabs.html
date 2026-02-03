@@ -1,5 +1,5 @@
 <div class="projects-tabs">
-  <span class="projects-tabs-item">[tab]</span>
-  <span class="projects-tabs-item">[tab]</span>
-  <span class="projects-tabs-item">[tab]</span>
+  @for (item of items; track item) {
+    <span class="projects-tabs-item" >{{ item.label }}</span>
+  }
 </div>

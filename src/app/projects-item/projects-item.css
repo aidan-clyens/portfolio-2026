@@ -1,5 +1,22 @@
 .projects-item-container {
+  --projects-item-padding: 12px;
+
   border: 1px solid #ccc;
   padding: 16px;
   margin: 15px;
+}
+
+.projects-item-content {
+  background-image: url('/projects-item-bg.svg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: var(--projects-item-padding);
+  border-radius: 8px;
+}
+
+.projects-item-link {
+  text-decoration: none;
+  color: inherit;
+  padding: var(--projects-item-padding);
 }
