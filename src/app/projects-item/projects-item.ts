@@ -8,5 +8,5 @@ import { Project } from '../projects/projects.data';
   styleUrl: './projects-item.css',
 })
 export class ProjectsItem {
-  project = input<Project>({ label: '', categories: [], content: '', visible: true });
+  project = input<Project>({ label: '', categories: [], content: '', link: '', visible: true });
 }
