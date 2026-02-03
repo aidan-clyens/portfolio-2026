@@ -1,11 +1,5 @@
-import { Component, input, } from '@angular/core';
-
-export interface Project {
-  label: string;
-  categories: string[];
-  content: string;
-  visible: boolean;
-};
+import { Component, input } from '@angular/core';
+import { Project } from '../projects/projects.data';
 
 @Component({
   selector: 'app-projects-item',
