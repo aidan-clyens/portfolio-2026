@@ -1,0 +1,28 @@
+.home-container {
+  width: 60%;
+  margin: auto;
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.home-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 2px solid black;
+}
+
+.home-banner {
+  font-size: large;
+  margin-top: 50px;
+  margin-bottom: 50px;
+  border: 1px solid black;
+  padding: 20px;
+}
+
+.home-section {
+  border: 1px solid black;
+  padding: 20px;
+  margin-bottom: 30px;
+}
