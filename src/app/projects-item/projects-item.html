@@ -1,11 +1,19 @@
+@if (visible()) {
 <div class="projects-item-container">
-  <h3>{{ label }}</h3>
+  <!-- Title -->
+  <h3>{{ label() }}</h3>
 
+  <!-- Category Tag -->
+  <span class="projects-item-category">{{ category() }}</span>
+
+  <!-- Content -->
   <div class="projects-item-content">
-    <p>{{ content }}</p>
+    <p>{{ content() }}</p>
   </div>
 
+  <!-- Link -->
   <div class="projects-item-link">
-    <a [href]="'https://github.com/' + label" target="_blank">View Project</a>
+    <a [href]="'https://github.com/' + label()" target="_blank">View Project</a>
   </div>
 </div>
+}

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-projects-tab',
@@ -7,5 +7,11 @@ import { Component, Input } from '@angular/core';
   styleUrls: ['./projects-tab.css'],
 })
 export class ProjectsTab {
-  @Input() label: string = '';
+  label = input('');
+  active = input(false);
+  onClick = output<string>();
+
+  handleClick(): void {
+    this.onClick.emit(this.label());
+  }
 }

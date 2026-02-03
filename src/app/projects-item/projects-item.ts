@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, } from '@angular/core';
 
 @Component({
   selector: 'app-projects-item',
@@ -7,6 +7,8 @@ import { Component, Input } from '@angular/core';
   styleUrl: './projects-item.css',
 })
 export class ProjectsItem {
-  @Input() label: string = '';
-  @Input() content: string = '';
+  label = input('');
+  content = input('');
+  category = input('');
+  visible = input(true);
 }

@@ -6,6 +6,20 @@
   margin: 15px;
 }
 
+.projects-item-container.visible {
+  display: block;
+}
+
+.projects-item-category {
+  display: inline-block;
+  background-color: #f0f0f0;
+  color: #333;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  margin-bottom: 10px;
+}
+
 .projects-item-content {
   background-image: url('/projects-item-bg.svg');
   background-size: cover;

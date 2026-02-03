@@ -11,3 +11,8 @@
   border: 1px solid #ccc;
   padding: 10px 0;
 }
+
+.projects-tab.active {
+  background-color: #007bff;
+  color: white;
+}
