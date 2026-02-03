@@ -9,6 +9,6 @@ import { Component, input, } from '@angular/core';
 export class ProjectsItem {
   label = input('');
   content = input('');
-  category = input('');
+  categories = input<string[]>([]);
   visible = input(true);
 }

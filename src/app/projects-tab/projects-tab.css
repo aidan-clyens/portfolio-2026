@@ -14,6 +14,10 @@
   margin: 0 5px;
 }
 
+.projects-tab:hover {
+  background-color: #f0f0f0;
+}
+
 .projects-tab.active {
   background-color: #007bff;
   color: white;

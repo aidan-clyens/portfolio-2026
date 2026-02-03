@@ -9,7 +9,7 @@ export interface ProjectCategory {
 
 export interface Project {
   label: string;
-  category: string;
+  categories: string[];
   content: string;
   visible: boolean;
 };
@@ -23,18 +23,20 @@ export interface Project {
 export class Projects {
   // Categories
   categories: ProjectCategory[] = [
+    { label: 'All', active: false },
     { label: 'Software', active: false },
     { label: 'Electronics', active: false },
     { label: 'Woodworking', active: false },
+    { label: 'Music', active: false },
   ];
   selectedLabel = signal<string | null>(null);
 
   // Projects
   projects: Project[] = [
-    { label: 'Project A', category: 'Software', content: 'Description of Project A', visible: true },
-    { label: 'Project B', category: 'Electronics', content: 'Description of Project B', visible: true },
-    { label: 'Project C', category: 'Woodworking', content: 'Description of Project C', visible: true },
-    { label: 'Project D', category: 'Software', content: 'Description of Project D', visible: true },
+    { label: 'Project A', categories: ['Software'], content: 'Description of Project A', visible: true },
+    { label: 'Project B', categories: ['Software', 'Electronics'], content: 'Description of Project B', visible: true },
+    { label: 'Project C', categories: ['Woodworking'], content: 'Description of Project C', visible: true },
+    { label: 'Project D', categories: ['Software', 'Music'], content: 'Description of Project D', visible: true },
   ];
 
   constructor() {
@@ -47,7 +49,6 @@ export class Projects {
 
   private setCategory(category: ProjectCategory): void {
     this.selectedLabel.set(category.label);
-    console.log('Selected Tab:', category.label);
     // Set selected ProjectTab component to active
     for (const item of this.categories) {
       item.active = (item.label === category.label);
@@ -56,7 +57,7 @@ export class Projects {
     // Filter projects based on selected category
     this.projects = this.projects.map(proj => ({
       ...proj,
-      visible: proj.category === category.label
+      visible: category.label === 'All' ? true : proj.categories.includes(category.label)
     }));
   }
 }

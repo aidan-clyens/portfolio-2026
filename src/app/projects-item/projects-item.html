@@ -4,7 +4,11 @@
   <h3>{{ label() }}</h3>
 
   <!-- Category Tag -->
-  <span class="projects-item-category">{{ category() }}</span>
+  <div>
+    @for (category of categories(); track category) {
+      <span class="projects-item-category">{{ category }}</span>
+    }
+  </div>
 
   <!-- Content -->
   <div class="projects-item-content">
