@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, signal } from '@angular/core';
+import { httpResource, HttpResourceRef } from '@angular/common/http';
 import { Projects } from '../projects/projects';
+import { FileService } from '../file-service';
 
 @Component({
   selector: 'app-home',
@@ -11,10 +11,8 @@ import { Projects } from '../projects/projects';
 })
 export class Home {
 
-  private http = inject(HttpClient);
-  about_me_contents = toSignal(
-    this.http.get('data/aboutme.txt', { responseType: 'text'}),
-    { initialValue: ''}
-  );
+  about_me_path = signal('data/aboutme.txt');
+  about_me_contents: HttpResourceRef<string> =
+    FileService.readFile(this.about_me_path);
 
 }
