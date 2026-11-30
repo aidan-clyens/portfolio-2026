@@ -1,0 +1,13 @@
+I am working at Quortex for the PowerVu engineering team (formerly part of Synamedia, Cisco, and Scientific Atlanta). I am a Senior Software Engineer as of the last year, out of 6 years total with the team. 
+I can best describe what I do as systems software engineering, with a bit of work doing full-stack. With PowerVu we build video delivery systems for the broadcast delivery industry, providing content security and network management. In my time with this group I have worked with many products in their ecosystem - doing end-to-end feature design, test automation, solving problems for clients, and ensuring software stability. With PowerVu I have followed the industry move from satellite delivery to IP and cloud delivery.
+
+I am familiar with real-time audio/video and live event processing in PowerVu's integrated receiver-decoders (IRDs).
+
+I also have worked with the PowerVu Network Controller's (PNC) full stack web deployment and helped build a system for live status and metrics monitoring of IRDs.
+
+I have built and actively maintain many of the IRD's automated test suites for PowerVu features.
+
+My software engineering work is primarily systems programming on Linux platforms - building applications in the control flow for video broadcasting infrastructure. These programs are written in C++, use inter-process communication, interact with device drivers, implement broadcast protocols, and secure conditional access systems.
+
+I am capable working with real-time media applications in hardware, software, or the cloud.
+
