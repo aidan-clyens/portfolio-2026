@@ -1,7 +1,7 @@
 .home-container {
   width: 60%;
   margin: auto;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-sans);
   user-select: none;
 }
 
@@ -16,6 +16,9 @@
 }
 
 .home-banner {
+  display: grid;
+  place-items: center;
+  height: 50vh;
   font-size: large;
   margin-top: 50px;
   margin-bottom: 50px;
