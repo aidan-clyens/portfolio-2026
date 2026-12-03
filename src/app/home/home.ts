@@ -1,5 +1,4 @@
-import { Component, signal } from '@angular/core';
-import { httpResource, HttpResourceRef } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
 import { Projects } from '../projects/projects';
 import { FileService } from '../file-service';
 
@@ -11,8 +10,9 @@ import { FileService } from '../file-service';
 })
 export class Home {
 
+  private fileService = inject(FileService);
+  
   about_me_path = signal('data/aboutme.txt');
-  about_me_contents: HttpResourceRef<string> =
-    FileService.readFile(this.about_me_path);
-
+  
+  protected about_me_contents = this.fileService.readFile(this.about_me_path);
 }
