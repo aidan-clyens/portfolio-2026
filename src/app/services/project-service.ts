@@ -1,5 +1,5 @@
 import { Injectable, signal } from "@angular/core";
-import { Project, PROJECT_CATEGORIES, ProjectCategory, PROJECTS } from "./projects/projects.data";
+import { Project, PROJECT_CATEGORIES, ProjectCategory, PROJECTS } from "../models/projects.data";
 
 @Injectable({ providedIn: 'root' })
 export class ProjectService {

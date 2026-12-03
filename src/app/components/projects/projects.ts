@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ProjectsTab } from '../projects-tab/projects-tab';
 import { ProjectsItem } from '../projects-item/projects-item';
-import { ProjectService } from '../project-service'
+import { ProjectService } from '../../services/project-service'
 
 @Component({
   selector: 'app-projects',

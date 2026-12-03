@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Project } from '../projects/projects.data';
+import { Project } from '../../models/projects.data';
 
 @Component({
   selector: 'app-projects-item',

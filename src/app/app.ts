@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
-import { Home } from './home/home';
-import { Client } from '@notionhq/client';
+import { Home } from './components/home/home';
 
 @Component({
   selector: 'app-root',
@@ -10,5 +9,4 @@ import { Client } from '@notionhq/client';
 })
 export class App {
   title = 'homes';
-  // notion = new Client({ auth: process.env.NOTION_KEY });
 }

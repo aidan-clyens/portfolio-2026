@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { Projects } from '../projects/projects';
-import { FileService } from '../file-service';
+import { FileService } from '../../services/file-service'; 
+import { Projects } from '../projects/projects'; 
 
 @Component({
   selector: 'app-home',
