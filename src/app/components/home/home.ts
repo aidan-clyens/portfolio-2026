@@ -11,8 +11,8 @@ import { Projects } from '../projects/projects';
 export class Home {
 
   private fileService = inject(FileService);
-  
-  about_me_path = signal('data/aboutme.txt');
+
+  private about_me_path = signal('data/aboutme.txt');
   
   protected about_me_contents = this.fileService.readFile(this.about_me_path);
 }
