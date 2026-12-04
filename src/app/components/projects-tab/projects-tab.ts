@@ -1,9 +1,10 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-projects-tab',
   imports: [],
   templateUrl: './projects-tab.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./projects-tab.css'],
 })
 export class ProjectsTab {

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ProjectsTab } from '../projects-tab/projects-tab';
 import { ProjectsItem } from '../projects-item/projects-item';
 import { ProjectService } from '../../services/project-service'
@@ -7,6 +7,7 @@ import { ProjectService } from '../../services/project-service'
   selector: 'app-projects',
   imports: [ProjectsTab, ProjectsItem],
   templateUrl: './projects.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./projects.css'],
 })
 export class Projects {
