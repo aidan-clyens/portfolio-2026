@@ -7,6 +7,10 @@ export class ApiService {
     
     private http = inject(HttpClient);
 
+    public hello() {
+        this.http.post('http://127.0.0.1:3000/hello', {});
+    }
+
     public getProjects() {
         return this.http.get<Project[]>('/api/v1/projects');
     }
