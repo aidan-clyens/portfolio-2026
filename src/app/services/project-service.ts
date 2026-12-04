@@ -1,8 +1,11 @@
-import { Injectable, signal } from "@angular/core";
+import { inject, Injectable, signal } from "@angular/core";
 import { Project, PROJECT_CATEGORIES, ProjectCategory, PROJECTS } from "../models/projects.data";
+import { ApiService } from "./api-service";
 
 @Injectable({ providedIn: 'root' })
 export class ProjectService {
+
+  private apiService = inject(ApiService);
 
   // Categories
   categories: ProjectCategory[] = PROJECT_CATEGORIES.map(category => ({ ...category }));
@@ -26,6 +29,10 @@ export class ProjectService {
       ...proj,
       visible: category.label === 'All' ? true : proj.categories.includes(category.label)
     }));
+  }
+
+  public getProjects() {
+    return this.apiService.getProjects();
   }
 
 }
