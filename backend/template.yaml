@@ -16,7 +16,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: src/
-      Handler: app.get_projects_handler
+      Handler: app.projects_handler
       Runtime: python3.12
       Architectures:
         - x86_64
