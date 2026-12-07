@@ -1,0 +1,22 @@
+if [[ "$@" < 1 ]]; then
+  echo "Usage: ./api-projects.sh <STAGE>"
+  exit 1
+fi
+
+STAGE="$1"
+
+if [[ "$STAGE" = "Dev" ]]; then
+  URL="http://127.0.0.1:3000"
+else
+  URL="https://cndwkr54dd.execute-api.us-east-1.amazonaws.com/$STAGE"
+fi
+
+if ! curl "$URL/api/projects"; then
+  echo "ERROR: Failed to execute API GET /api/projects" >&2
+  exit 1
+fi
+
+if ! curl -d "name=hello" "$URL/api/project"; then
+  echo "ERROR: Failed to execute API POST /api/project" >&2
+  exit 1
+fi
