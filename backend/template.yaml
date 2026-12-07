@@ -11,11 +11,12 @@ Globals:
     Timeout: 3
 
 Resources:
-  HelloWorldFunction:
-    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+
+  ProjectsFunction:
+    Type: AWS::Serverless::Function
     Properties:
-      CodeUri: hello_world/
-      Handler: app.lambda_handler
+      CodeUri: src/
+      Handler: app.get_projects_handler
       Runtime: python3.12
       Architectures:
         - x86_64
@@ -23,11 +24,16 @@ Resources:
         DynamoDBCrudPolicy:
           TableName: !Ref ProjectsTable
       Events:
-        HelloWorld:
-          Type: Api # More info about API Event Source: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#api
+        GetProjects:
+          Type: Api
           Properties:
-            Path: /hello
+            Path: /api/projects
             Method: get
+        CreateProject:
+          Type: Api
+          Properties:
+            Path: /api/project
+            Method: post
 
   ProjectsTable:
     Type: AWS::Serverless::SimpleTable
@@ -38,19 +44,16 @@ Resources:
         Name: ID
 
 Outputs:
-  # ServerlessRestApi is an implicit API created out of Events key under Serverless::Function
-  # Find out more about other implicit resources you can reference within SAM
-  # https://github.com/awslabs/serverless-application-model/blob/master/docs/internals/generated_resources.rst#api
-  HelloWorldApi:
-    Description: "API Gateway endpoint URL for Prod stage for Hello World function"
-    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/hello/"
-  HelloWorldFunction:
-    Description: "Hello World Lambda Function ARN"
-    Value: !GetAtt HelloWorldFunction.Arn
-  HelloWorldFunctionIamRole:
-    Description: "Implicit IAM Role created for Hello World function"
-    Value: !GetAtt HelloWorldFunctionRole.Arn
 
   ProjectsTable:
     Description: "The Projects database table ARN"
     Value: !GetAtt ProjectsTable.Arn
+
+  GetProjectsApi:
+    Description: "Get Projects"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/api/projects"
+
+  CreateProjectApi:
+    Description: "Create Project"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/api/project"
+

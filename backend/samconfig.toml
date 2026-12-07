@@ -28,6 +28,10 @@ resolve_s3 = true
 [default.sync.parameters]
 watch = true
 
+[default.local_invoke.parameters]
+container_host_interface = "0.0.0.0"
+container_host = "192.168.2.75"
+
 [default.local_start_api.parameters]
 warm_containers = "EAGER"
 
