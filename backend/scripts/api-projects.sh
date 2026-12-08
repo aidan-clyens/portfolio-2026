@@ -11,12 +11,14 @@ else
   URL="https://cndwkr54dd.execute-api.us-east-1.amazonaws.com/$STAGE"
 fi
 
-if ! curl "$URL/api/projects"; then
-  echo "ERROR: Failed to execute API GET /api/projects" >&2
+PROJECT='{"ID": "123", "Name": "Hello"}'
+
+if ! curl -d "$PROJECT" "$URL/api/project"; then
+  echo "ERROR: Failed to execute API POST /api/project" >&2
   exit 1
 fi
 
-if ! curl -d "name=hello" "$URL/api/project"; then
-  echo "ERROR: Failed to execute API POST /api/project" >&2
+if ! curl "$URL/api/projects"; then
+  echo "ERROR: Failed to execute API GET /api/projects" >&2
   exit 1
 fi
