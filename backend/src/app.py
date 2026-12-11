@@ -142,6 +142,22 @@ class ProjectsController:
             data = projects
         )
 
+    def delete_project(self, project_id: int) -> ProjectResponse:
+        logger.info(f'projects_handler:ProjectsController:delete_project - Deleting Project ID = {project_id} from DynamoDB')
+
+        try:
+            self.dynamodb_client.delete_item(TableName=TABLE_NAME, Key={'ID': {'S': str(project_id)}})
+        except botocore.exceptions.ClientError as error:
+            logger.error('projects_handler:ProjectsController:delete_project - Failed to delete Project ID = {project_id} from DynamoDB')
+            return ProjectResponse(
+                status_code = 400,
+                message = str(error)
+            )
+        
+        return ProjectResponse(
+            status_code = 200,
+            message = f'Deleted Project ID = {project_id}',
+        )
 
 def projects_handler(event, context):
     api = ProjectsController()
@@ -154,6 +170,10 @@ def projects_handler(event, context):
     elif method == 'POST':
         data = event.get('body')
         response = api.create_project(data)
+    elif method == 'DELETE':
+        # TODO - Get 'ID' parameter
+        project_id = 123
+        response = api.delete_project(project_id)
     else:
         response = ProjectResponse(
             status_code = 402,

@@ -15,12 +15,33 @@ echo "### Testing API using stage $STAGE - $URL ###"
 echo ""
 
 PROJECT='{"ID": "123", "Name": "Hello"}'
+ID="123"
 
 echo "### POST /api/project ###"
 echo ""
 
 if ! curl -d "$PROJECT" "$URL/api/project"; then
   echo "ERROR: Failed to execute API POST /api/project" >&2
+  exit 1
+fi
+echo ""
+echo ""
+
+echo "### GET /api/projects ###"
+echo ""
+
+if ! curl "$URL/api/projects"; then
+  echo "ERROR: Failed to execute API GET /api/projects" >&2
+  exit 1
+fi
+echo ""
+echo ""
+
+echo "### DELETE /api/project ###"
+echo ""
+
+if ! curl -X "DELETE" "$URL/api/project/$ID"; then
+  echo "ERROR: Failed to execute API DELETE /api/project/$ID" >&2
   exit 1
 fi
 echo ""

@@ -34,6 +34,11 @@ Resources:
           Properties:
             Path: /api/project
             Method: post
+        DeleteProject:
+          Type: Api
+          Properties:
+            Path: /api/project/{id}
+            Method: delete
 
   ProjectsTable:
     Type: AWS::Serverless::SimpleTable
@@ -57,3 +62,6 @@ Outputs:
     Description: "Create Project"
     Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/api/project"
 
+  DeleteProjectApi:
+    Description: "Delete Project"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/api/project/{id}"
