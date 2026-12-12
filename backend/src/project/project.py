@@ -2,6 +2,11 @@ import json
 from dataclasses import asdict, dataclass
 from typing import Any
 
+from jsonschema_ts import convert
+
+from pathlib import Path
+import os
+
 
 @dataclass
 class Project:
@@ -30,6 +35,10 @@ class Project:
         }
 
     @classmethod
+    def to_ts(cls) -> str:
+        return convert(cls._to_json_schema(), "Project")
+
+    @classmethod
     def from_item(cls, item: dict) -> "Project":
         project_id = item.get(cls.ID)
         project_name = item.get(cls.Name)
@@ -49,6 +58,18 @@ class Project:
             markdown_url=str(data.get(cls.MarkdownUrl, "")),
         )
 
+    @classmethod
+    def _to_json_schema(cls) -> dict:
+        return {
+            "type": "object",
+            "properties": {
+                cls.ID: { "type": "integer" },
+                cls.Name: { "type": "string" },
+                cls.MarkdownUrl: { "type": "string" },
+            },
+            "required": [cls.ID, cls.Name]
+        }
+
 
 @dataclass
 class ProjectResponse:
@@ -64,3 +85,13 @@ class ProjectResponse:
     def __str__(self):
         return json.dumps(asdict(self))
 
+
+if __name__ == '__main__':
+    project = Project(id=1, name="Test", markdown_url="s3://")
+
+    gen_path = Path.cwd() / "gen"
+    gen_path.mkdir(exist_ok=True)
+
+    path = gen_path / "project.ts"
+    with open(path, "w") as f:
+        f.write(Project.to_ts())
