@@ -19,6 +19,9 @@ ID="123"
 
 PROJECT_FILE="data/project.json"
 
+bash scripts/sync-aws-s3.sh
+echo ""
+
 echo "### POST /api/project ###"
 echo ""
 
