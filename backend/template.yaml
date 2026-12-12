@@ -27,13 +27,21 @@ Resources:
         GetProjects:
           Type: Api
           Properties:
-            Path: /api/projects
+            Path: /api/project
             Method: get
+
+        GetProject:
+          Type: Api
+          Properties:
+            Path: /api/project/{id}
+            Method: get
+        
         CreateProject:
           Type: Api
           Properties:
             Path: /api/project
             Method: post
+
         DeleteProject:
           Type: Api
           Properties:
@@ -56,7 +64,11 @@ Outputs:
 
   GetProjectsApi:
     Description: "Get Projects"
-    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/api/projects"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/api/project"
+
+  GetProjectApi:
+    Description: "Get Project"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/api/project/{id}"
 
   CreateProjectApi:
     Description: "Create Project"
