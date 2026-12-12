@@ -32,6 +32,11 @@ yarn-error.log
 # AWS
 .aws-sam
 
+# Log files
+*.out
+*.err
+*.log
+
 # Miscellaneous
 /.angular/cache
 .sass-cache/
