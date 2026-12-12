@@ -19,26 +19,49 @@ else:
 
 @dataclass
 class Project:
+
+    ID = "ID"
+    Name = "Name"
+    MarkdownUrl = "MarkdownUrl"
+    
     id: int
     name: str
+    markdown_url: str | None
 
-    def __init__(self, id: int, name: str):
+    def __init__(self, id: int, name: str, markdown_url: str | None = None):
         self.id = id
         self.name = name
+        self.markdown_url = markdown_url
 
     def __str__(self):
         return json.dumps(asdict(self))
 
     def to_item(self) -> dict:
         return {
-            "ID": {"S": str(self.id)},
-            "Name": {"S": self.name},
+            self.ID: {"S": str(self.id)},
+            self.Name: {"S": self.name},
+            self.MarkdownUrl: {"S": self.markdown_url},
         }
 
     @classmethod
     def from_item(cls, item: dict) -> "Project":
-        return cls(id=item["ID"]["S"], name=item["Name"]["S"])
+        project_id = item.get(cls.ID)
+        project_name = item.get(cls.Name)
+        project_markdown_url = item.get(cls.MarkdownUrl)
 
+        return cls(
+            id = project_id.get("S") if project_id else 1,
+            name = project_name.get("S") if project_name else "",
+            markdown_url = project_markdown_url.get("S") if project_markdown_url else "",
+        )
+
+    @classmethod
+    def from_json(cls, data: dict) -> "Project":
+        return cls(
+            id=int(data.get(cls.ID, 1)),
+            name=str(data.get(cls.Name, "")),
+            markdown_url=str(data.get(cls.MarkdownUrl, "")),
+        )
 
 @dataclass
 class ProjectResponse:
@@ -77,17 +100,7 @@ class ProjectsController:
             f"projects_handler:ProjectsController:_convert_project_input - Converted to JSON = {project_json}"
         )
 
-        if "ID" not in project_json or "Name" not in project_json:
-            logger.error(
-                'projects_handler:ProjectsController:_convert_project_input - Input JSON is not a valid "Project" structure. Missing the "ID" or "Name" keys.'
-            )
-            return ProjectResponse(
-                status_code=400, message='Input data is missing keys: "ID", "Name"'
-            )
-
-        project = Project(
-            id=project_json.get("ID", 1), name=project_json.get("Name", "Default")
-        )
+        project = Project.from_json(project_json)
         logger.info(
             f"projects_handler:ProjectsController:_convert_project_input - Converted to Project object = {project}"
         )
@@ -137,7 +150,7 @@ class ProjectsController:
             )
             return ProjectResponse(status_code=400, message=str(error))
 
-        projects = [Project(id=p["ID"]["S"], name=p["Name"]["S"]) for p in projects]
+        projects = [Project.from_item(p) for p in projects]
 
         logger.info(
             f"projects_handler:ProjectsController:get_projects - Get Projects = {projects}"
@@ -163,7 +176,7 @@ class ProjectsController:
             return ProjectResponse(status_code=400, message=str(error))
 
         return ProjectResponse(
-            status_code=200, message=f"Got Project ID = {project_id}", data=project
+            status_code=200, message=f"Got Project ID = {project_id}", data=Project.from_item(project)
         )
 
     def delete_project(self, project_id: int) -> ProjectResponse:
