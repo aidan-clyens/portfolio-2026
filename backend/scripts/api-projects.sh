@@ -17,10 +17,31 @@ echo ""
 PROJECT='{"ID": "123", "Name": "Hello"}'
 ID="123"
 
+PROJECT_FILE="data/project.json"
+
 echo "### POST /api/project ###"
 echo ""
 
 if ! curl -d "$PROJECT" "$URL/api/project"; then
+  echo "ERROR: Failed to execute API POST /api/project" >&2
+  exit 1
+fi
+echo ""
+echo ""
+
+echo "### GET /api/project ###"
+echo ""
+
+if ! curl "$URL/api/project"; then
+  echo "ERROR: Failed to execute API GET /api/project" >&2
+  exit 1
+fi
+echo ""
+echo ""
+
+echo "### POST /api/project (from JSON file) ###"
+echo ""
+if ! curl -d "@$PROJECT_FILE" "$URL/api/project"; then
   echo "ERROR: Failed to execute API POST /api/project" >&2
   exit 1
 fi
