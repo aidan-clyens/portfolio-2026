@@ -1,20 +1,17 @@
 import json
 from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import Any
 
 from jsonschema_ts import convert
 
-from pathlib import Path
-import os
-
 
 @dataclass
 class Project:
-
     ID = "ID"
     Name = "Name"
     MarkdownUrl = "MarkdownUrl"
-    
+
     id: int
     name: str
     markdown_url: str | None
@@ -45,9 +42,9 @@ class Project:
         project_markdown_url = item.get(cls.MarkdownUrl)
 
         return cls(
-            id = project_id.get("S") if project_id else 1,
-            name = project_name.get("S") if project_name else "",
-            markdown_url = project_markdown_url.get("S") if project_markdown_url else "",
+            id=project_id.get("S") if project_id else 1,
+            name=project_name.get("S") if project_name else "",
+            markdown_url=project_markdown_url.get("S") if project_markdown_url else "",
         )
 
     @classmethod
@@ -63,11 +60,11 @@ class Project:
         return {
             "type": "object",
             "properties": {
-                cls.ID: { "type": "integer" },
-                cls.Name: { "type": "string" },
-                cls.MarkdownUrl: { "type": "string" },
+                cls.ID: {"type": "integer"},
+                cls.Name: {"type": "string"},
+                cls.MarkdownUrl: {"type": "string"},
             },
-            "required": [cls.ID, cls.Name]
+            "required": [cls.ID, cls.Name],
         }
 
 
@@ -86,7 +83,7 @@ class ProjectResponse:
         return json.dumps(asdict(self))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     project = Project(id=1, name="Test", markdown_url="s3://")
 
     gen_path = Path.cwd() / "gen"

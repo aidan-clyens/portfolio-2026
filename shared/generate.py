@@ -8,7 +8,8 @@ from models import Project
 def cli():
     """Generate shared files."""
 
-@cli.command('generate')
+
+@cli.command("generate")
 def generate():
     gen_path = Path.cwd() / "gen"
     gen_path.mkdir(exist_ok=True)
@@ -22,6 +23,6 @@ def generate():
     print(Project.to_ts())
     print(f"Saved to {path}")
 
+
 if __name__ == "__main__":
     cli()
-

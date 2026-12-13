@@ -107,7 +107,9 @@ class ProjectsController:
             return ProjectResponse(status_code=400, message=str(error))
 
         return ProjectResponse(
-            status_code=200, message=f"Got Project ID = {project_id}", data=Project.from_item(project)
+            status_code=200,
+            message=f"Got Project ID = {project_id}",
+            data=Project.from_item(project),
         )
 
     def delete_project(self, project_id: int) -> ProjectResponse:
@@ -129,4 +131,3 @@ class ProjectsController:
             status_code=200,
             message=f"Deleted Project ID = {project_id}",
         )
-
