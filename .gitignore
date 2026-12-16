@@ -1,7 +1,9 @@
-gen/
-build/
+build
 
-.venv/
+.venv
 
 __pycache__
 *.pyc
+
+.angular
+node_modules

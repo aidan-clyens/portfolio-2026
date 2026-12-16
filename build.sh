@@ -1,58 +1,47 @@
-PROJECT_PATH="shared/models/project.py"
+MODEL_NAME="project"
 
-GEN_DIR="gen"
-GEN_PROJECT_PATH="$GEN_DIR/project.ts"
-
-FRONTEND_GEN_DIR="frontend/src/gen"
-FRONTEND_GEN_PROJECT_PATH="$FRONTEND_GEN_DIR/project.ts"
-
-BACKEND_GEN_DIR="backend/src/gen"
-BACKEND_GEN_PROJECT_PATH="$BACKEND_GEN_DIR/project.py"
+OUTPUT_DIR="$(pwd)/shared/build"
+FRONTEND_OUTPUT_DIR="$(pwd)/frontend/src/build"
+BACKEND_OUTPUT_DIR="$(pwd)/backend/lambda_handler/build"
 
 ### Generate shared data ###
 
-if ! .venv/bin/python shared/generate.py generate; then
-  echo "Error: Failed to generate $GEN_PROJECT_PATH" >&2
+pushd shared
+if ! .venv/bin/python generate.py generate --output "$OUTPUT_DIR"; then
+  echo "Error: Failed to generate shared models in $OUTPUT_DIR" >&2
   exit 1
 fi
+cp "models/$MODEL_NAME.py" "$OUTPUT_DIR"
+popd
 
-if [[ ! -f "$GEN_PROJECT_PATH" ]]; then
-  echo "Error: Failed to generate $GEN_PROJECT_PATH" >&2
-  exit 1
-fi
-echo "Generated $GEN_PROJECT_PATH"
+echo "Generated shared models in $OUTPUT_DIR"
+ls -l "$OUTPUT_DIR"
 
 ### Copy to frontend ###
 
-if [[ ! -d "$FRONTEND_GEN_DIR" ]]; then
-  mkdir -p "$FRONTEND_GEN_DIR"
+if [[ ! -d "$FRONTEND_OUTPUT_DIR" ]]; then
+  mkdir -p "$FRONTEND_OUTPUT_DIR"
 fi
 
-if [[ -f "$FRONTEND_GEN_PROJECT_PATH" ]]; then
-  rm -f "$FRONTEND_GEN_PROJECT_PATH"
-fi
-
-if ! cp "$GEN_PROJECT_PATH" "$FRONTEND_GEN_DIR"; then
-  echo "Error: Failed to copy to $FRONTEND_GEN_DIR"
+path="$OUTPUT_DIR/$MODEL_NAME.ts"
+if ! cp "$path" "$FRONTEND_OUTPUT_DIR"; then
+  echo "Error: Failed to copy $path to $FRONTEND_OUTPUT_DIR"
   exit 1
 fi
-echo "Copied '$GEN_PROJECT_PATH' to '$FRONTEND_GEN_PROJECT_PATH'"
+echo "Copied '$path' to '$FRONTEND_OUTPUT_DIR'"
 
 ### Copy to backend ###
 
-if [[ ! -d "$BACKEND_GEN_DIR" ]]; then
-  mkdir -p "$BACKEND_GEN_DIR"
+if [[ ! -d "$BACKEND_OUTPUT_DIR" ]]; then
+  mkdir -p "$BACKEND_OUTPUT_DIR"
 fi
 
-if [[ -f "$BACKEND_GEN_PROJECT_PATH" ]]; then
-  rm -f "$BACKEND_GEN_PROJECT_PATH"
-fi
-
-if ! cp "$PROJECT_PATH" "$BACKEND_GEN_DIR"; then
-  echo "Error: Failed to copy to $BACKEND_GEN_DIR"
+path="$OUTPUT_DIR/$MODEL_NAME.py"
+if ! cp "$path" "$BACKEND_OUTPUT_DIR"; then
+  echo "Error: Failed to copy $path to $BACKEND_OUTPUT_DIR"
   exit 1
 fi
-echo "Copied '$PROJECT_PATH to $BACKEND_GEN_PROJECT_PATH'"
+echo "Copied '$path' to '$BACKEND_OUTPUT_DIR'"
 
 ### Build Angular frontend ###
 
