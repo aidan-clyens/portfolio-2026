@@ -17,10 +17,8 @@ permissions:
   contents: read
 
 jobs:
-  build:
-
+  ruff-check:
     runs-on: ubuntu-latest
-
     steps:
     - uses: actions/checkout@v4
     - name: Set up Python 3.12
@@ -35,3 +33,20 @@ jobs:
     - name: Lint with Ruff
       run: |
         ruff check
+
+  generate:
+    runs-on: ubuntu-latest
+    depends-on: ruff-check
+    steps:
+    - name: Generate
+      run: |
+        python generate.py generate
+
+  # upload-artifacts:
+  #   steps:
+  #   - run: mkdir -p path/to/artifact
+  #   - run: echo hello > path/to/artifact/world.txt
+  #   - uses: actions/upload-artifact@v7
+  #     with:
+  #       name: my-artifact
+  #       path: path/to/artifact/world.txt
