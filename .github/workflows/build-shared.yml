@@ -35,18 +35,10 @@ jobs:
         ruff check
     - name: Generate
       run: |
-        python generate.py generate
-    - name: Package build
-      run: |
-        mkdir -p ${{ github.workspace }}/artifacts
-        tar -czvf shared-build.tar.gz build
-        mv shared-build.tar.gz ${{ github.workspace }}/artifacts/
-
-  # upload-artifacts:
-  #   steps:
-  #   - run: mkdir -p path/to/artifact
-  #   - run: echo hello > path/to/artifact/world.txt
-  #   - uses: actions/upload-artifact@v7
-  #     with:
-  #       name: my-artifact
-  #       path: path/to/artifact/world.txt
+        python generate.py generate --output build
+        cp models/project.py build/
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: shared-build
+        path: build
