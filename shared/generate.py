@@ -11,13 +11,19 @@ def cli():
 
 
 @cli.command("generate")
-def generate():
-    gen_path = Path.cwd() / "gen"
-    gen_path.mkdir(exist_ok=True)
+@click.option("--output", type=str, default="build")
+def generate(output: str):
+    output_path = Path(output)
 
-    print(f"Created {gen_path}")
+    if not output_path.is_absolute():
+        output_path = Path.cwd() / output_path
 
-    path = gen_path / "project.ts"
+    if not output_path.exists():
+        output_path.mkdir(exist_ok=True)
+
+    print(f"Created {output_path}")
+
+    path = output_path / "project.ts"
     with open(path, "w") as f:
         f.write(Project.to_ts())
 
