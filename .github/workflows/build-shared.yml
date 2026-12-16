@@ -36,6 +36,11 @@ jobs:
     - name: Generate
       run: |
         python generate.py generate
+    - name: Package build
+      run: |
+        mkdir -p ${{ github.workspace }}/artifacts
+        tar -czvf shared-build.tar.gz build
+        mv shared-build.tar.gz ${{ github.workspace }}/artifacts/
 
   # upload-artifacts:
   #   steps:
