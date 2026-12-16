@@ -36,7 +36,7 @@ jobs:
 
   generate:
     runs-on: ubuntu-latest
-    depends-on: ruff-check
+    needs: ruff-check
     steps:
     - name: Generate
       run: |
