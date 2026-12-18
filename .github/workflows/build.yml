@@ -41,7 +41,6 @@ jobs:
       with:
         name: shared-build
         path: ${{ github.workspace }}/shared/build
-        archive: false
 
   frontend:
     runs-on: ubuntu-latest
@@ -54,7 +53,7 @@ jobs:
     - uses: actions/download-artifact@v8
       with:
         name: shared-build
-        path: ${{ github.workspace }}/frontend/src/shared/project.ts
+        path: ${{ github.workspace }}/frontend/src/shared
     - name: Unzip shared-build archive
       run: |
         ls -l src
