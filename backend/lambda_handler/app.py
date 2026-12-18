@@ -1,7 +1,10 @@
 import json
 from dataclasses import asdict
 
-from project import ProjectResponse, ProjectsController, logger
+from shared.project import ProjectResponse
+
+from common.log import logger
+from project.project_controller import ProjectsController
 
 
 def projects_handler(event, context):

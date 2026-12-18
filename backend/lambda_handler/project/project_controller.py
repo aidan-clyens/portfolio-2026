@@ -2,9 +2,8 @@ import json
 
 import boto3
 import botocore.exceptions
-
-from .log import logger
-from .project import Project, ProjectResponse
+from common.log import logger
+from shared.project import Project, ProjectResponse
 
 TABLE_NAME = "Projects"
 

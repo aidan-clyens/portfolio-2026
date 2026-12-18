@@ -7,3 +7,6 @@ __pycache__
 
 .angular
 node_modules
+
+frontend/src/shared
+backend/lambda_handler/shared

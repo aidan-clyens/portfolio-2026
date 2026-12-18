@@ -1,8 +1,8 @@
 MODEL_NAME="project"
 
 OUTPUT_DIR="$(pwd)/shared/build"
-FRONTEND_OUTPUT_DIR="$(pwd)/frontend/src/build"
-BACKEND_OUTPUT_DIR="$(pwd)/backend/lambda_handler/build"
+FRONTEND_OUTPUT_DIR="$(pwd)/frontend/src/shared"
+BACKEND_OUTPUT_DIR="$(pwd)/backend/lambda_handler/shared"
 
 ### Generate shared data ###
 
@@ -41,6 +41,7 @@ if ! cp "$path" "$BACKEND_OUTPUT_DIR"; then
   echo "Error: Failed to copy $path to $BACKEND_OUTPUT_DIR"
   exit 1
 fi
+touch "$BACKEND_OUTPUT_DIR/__init__.py"
 echo "Copied '$path' to '$BACKEND_OUTPUT_DIR'"
 
 ### Build Angular frontend ###
