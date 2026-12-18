@@ -54,9 +54,12 @@ jobs:
       with:
         name: shared-build
         path: ${{ github.workspace }}/frontend/src/shared
-    - name: Build Angular
+    - name: Install Angular
       run: |
         npm install
+        npm install -g @angular/cli
+    - name: Build Angular app
+      run: |
         ng build
 
   backend:
@@ -74,6 +77,18 @@ jobs:
     - name: Initialize shared package
       run: |
         touch lambda_handler/shared/__init__.py
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.12"
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install ruff pytest
+        pip install -r requirements.txt
+    - name: Lint with Ruff
+      run: |
+        ruff check
     - name: AWS SAM build
       run: |
         bash "scripts/sam-build.sh"
