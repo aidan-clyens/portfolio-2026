@@ -54,7 +54,27 @@ jobs:
       with:
         name: shared-build
         path: ${{ github.workspace }}/frontend/src/shared
-    - name: Unzip shared-build archive
+    - name: Build Angular
       run: |
-        ls -l src
-        ls -l src/shared
+        npm install
+        ng build
+
+  backend:
+    runs-on: ubuntu-latest
+    needs: shared
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/download-artifact@v8
+      with:
+        name: shared-build
+        path: ${{ github.workspace }}/backend/lambda_handler/shared
+    - name: Initialize shared package
+      run: |
+        touch lambda_handler/shared/__init__.py
+    - name: AWS SAM build
+      run: |
+        bash "scripts/sam-build.sh"
+
