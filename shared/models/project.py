@@ -46,7 +46,7 @@ class Project:
             self.Name: {"S": self.name},
             self.MarkdownUrl: {"S": self.markdown_url},
             self.Description: {"S": self.description},
-            self.Visible: {"B": self.visible},
+            self.Visible: {"BOOL": self.visible},
         }
 
     @classmethod
