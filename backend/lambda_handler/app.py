@@ -3,7 +3,7 @@ from dataclasses import asdict
 
 from common.log import logger
 from project.project_controller import ProjectsController
-from shared.project import ProjectResponse
+from shared.project import Project, ProjectResponse
 
 
 def projects_handler(event, context):
@@ -37,5 +37,20 @@ def projects_handler(event, context):
             status_code=402, message=f'The method "{method}" is not valid'
         )
 
+    if isinstance(response.data, list):
+        body = [asdict(p) for p in response.data]
+    elif isinstance(response.data, Project):
+        body = asdict(response.data)
+    else:
+        body = {}
+
     logger.info(f"Returning ProjectResponse = {response}")
-    return {"statusCode": response.status_code, "body": json.dumps(asdict(response))}
+    return {
+        "statusCode": response.status_code,
+        "headers": {
+            "Access-Control-Allow-Headers" : "Content-Type",
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "GET,POST"
+        },
+        "body": json.dumps(body)
+    }
