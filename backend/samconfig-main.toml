@@ -19,7 +19,6 @@ s3_prefix = "portfolio-backend-main"
 image_repositories = []
 
 [default.package.parameters]
-resolve_s3 = true 
 output_template_file = "packaged.yaml"
 
 [default.sync.parameters]

@@ -148,4 +148,4 @@ jobs:
         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
     - name: Package backend with AWS SAM
       run: |
-        sam package
+        sam package --s3-bucket ${{ secrets.AWS_SAM_S3_BUCKET }}
