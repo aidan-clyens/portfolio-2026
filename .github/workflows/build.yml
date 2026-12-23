@@ -146,6 +146,6 @@ jobs:
         overwrite-aws-profile: true
         aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-    - name: Deploy backend with AWS SAM
+    - name: Package backend with AWS SAM
       run: |
-        sam deploy
+        sam package

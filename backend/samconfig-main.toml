@@ -3,7 +3,6 @@
 version = 0.1
 
 [default.global.parameters]
-stack_name = "portfolio-backend-main"
 region = "us-east-1"
 
 [default.build.parameters]
@@ -17,8 +16,11 @@ lint = true
 capabilities = "CAPABILITY_IAM"
 confirm_changeset = false
 s3_prefix = "portfolio-backend-main"
-s3_bucket = "portfolio-backend-main"
 image_repositories = []
+
+[default.package.parameters]
+resolve_s3 = true 
+output_template_file = "packaged.yaml"
 
 [default.sync.parameters]
 watch = true
