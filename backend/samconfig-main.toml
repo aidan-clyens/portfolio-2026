@@ -16,12 +16,9 @@ lint = true
 [default.deploy.parameters]
 capabilities = "CAPABILITY_IAM"
 confirm_changeset = false
-resolve_s3 = true
 s3_prefix = "portfolio-backend-main"
+s3_bucket = "portfolio-backend-main"
 image_repositories = []
-
-[default.package.parameters]
-resolve_s3 = true
 
 [default.sync.parameters]
 watch = true
