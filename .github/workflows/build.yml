@@ -149,3 +149,11 @@ jobs:
     - name: Package backend with AWS SAM
       run: |
         sam package --s3-bucket ${{ secrets.AWS_SAM_S3_BUCKET }}
+    - name: Deploy backend with AWS SAM
+      run: |
+        sam deploy --s3-bucket ${{ secrets.AWS_SAM_S3_BUCKET }} --template-file packaged.yaml --stack-name ${{ secrets.AWS_SAM_STACK_NAME }}
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: backend-aws-sam-packaged
+        path: ${{ github.workspace }}/backend/packaged.yaml
